@@ -2,8 +2,8 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const SITE_NAME = "GSN Construction LLC";
-const SITE_URL = "https://gsnconstructionllc.com";
-const DEFAULT_TITLE = `${SITE_NAME} | Construction & Home Improvement in Seattle, WA`;
+const SITE_URL = "https://gsnconstructionwa.com";
+const DEFAULT_TITLE = `${SITE_NAME} | Roofing, Remodeling & Home Improvement in Seattle, WA`;
 
 function setMeta(selector: string, attribute: "href" | "content", value: string) {
   const el = document.head.querySelector(selector);
@@ -31,6 +31,5 @@ export function usePageTitle(title?: string, description?: string) {
       setMeta('meta[name="twitter:description"]', "content", description);
     }
 
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [title, description, pathname]);
 }

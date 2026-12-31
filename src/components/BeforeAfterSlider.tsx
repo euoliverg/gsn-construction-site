@@ -61,7 +61,7 @@ export default function BeforeAfterSlider({
       onPointerUp={onPointerUp}
       onPointerLeave={onPointerUp}
     >
-      <img
+      <img loading="lazy" decoding="async"
         src={afterSrc}
         alt={`${alt} — completed`}
         width={1200}
@@ -69,7 +69,7 @@ export default function BeforeAfterSlider({
         className="absolute inset-0 h-full w-full object-cover"
         draggable={false}
       />
-      <img
+      <img loading="lazy" decoding="async"
         src={beforeSrc}
         alt={`${alt} — in progress`}
         width={1200}

@@ -4,90 +4,79 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
-    <title>GSN Construction LLC | Construction & Home Improvement in Seattle, WA</title>
-    <meta
-      name="description"
-      content="GSN Construction LLC provides roofing, painting, flooring, bathroom remodeling, landscaping, door and window installation services throughout Seattle and surrounding areas. Request a free estimate today."
-    />
-    <meta name="theme-color" content="#07182b" />
-    <link rel="canonical" href="https://gsnconstructionllc.com/" />
-    <meta name="robots" content="index, follow" />
+    <title>GSN Construction LLC | Roofing, Remodeling &amp; Home Improvement in Seattle, WA</title>
+    <meta name="description" content="GSN Construction LLC — roofing, bathroom remodeling, tile, flooring, exterior repairs, windows, doors and painting in Seattle, WA. Request a free estimate." />
+    <meta name="theme-color" content="#050e1b" />
+    <link rel="canonical" href="https://gsnconstructionwa.com/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
 
     <link rel="icon" type="image/png" href="/assets/logo-icon.png" />
     <link rel="apple-touch-icon" href="/assets/icon-192.png" />
-
-    <!-- Installable as an app: opens standalone, without browser chrome. -->
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="GSN" />
 
-    <!-- Open Graph -->
+    <!-- Hero poster is the LCP element: start fetching it before JS runs -->
+    <link rel="preload" as="image" href="/images/gsn-hero-poster.webp" type="image/webp" fetchpriority="high" media="(min-width: 1024px)" />
+    <link rel="preload" as="image" href="/images/gsn-hero-poster-mobile.webp" type="image/webp" fetchpriority="high" media="(max-width: 1023px)" />
+
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GSN Construction LLC" />
-    <meta property="og:title" content="GSN Construction LLC | Construction & Home Improvement in Seattle, WA" />
-    <meta
-      property="og:description"
-      content="Roofing, painting, flooring, bathroom remodeling, landscaping, door and window installation throughout Seattle and surrounding areas. Request a free estimate today."
-    />
-    <meta property="og:image" content="https://gsnconstructionllc.com/assets/logo-icon.png" />
-    <meta property="og:url" content="https://gsnconstructionllc.com/" />
+    <meta property="og:title" content="GSN Construction LLC | Roofing, Remodeling &amp; Home Improvement in Seattle, WA" />
+    <meta property="og:description" content="Roofing, bathroom remodeling, tile, flooring, exterior repairs, windows, doors and painting throughout Seattle and surrounding areas. Request a free estimate." />
+    <meta property="og:image" content="https://gsnconstructionwa.com/images/og-gsn-construction.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://gsnconstructionwa.com/" />
     <meta property="og:locale" content="en_US" />
-
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="GSN Construction LLC | Construction & Home Improvement in Seattle, WA" />
-    <meta
-      name="twitter:description"
-      content="Roofing, painting, flooring, bathroom remodeling, landscaping, door and window installation throughout Seattle and surrounding areas. Request a free estimate today."
-    />
-    <meta name="twitter:image" content="https://gsnconstructionllc.com/assets/logo-icon.png" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="twitter:title" content="GSN Construction LLC | Roofing, Remodeling &amp; Home Improvement in Seattle, WA" />
+    <meta name="twitter:description" content="Roofing, bathroom remodeling, tile, flooring, exterior repairs, windows, doors and painting throughout Seattle and surrounding areas." />
+    <meta name="twitter:image" content="https://gsnconstructionwa.com/images/og-gsn-construction.jpg" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "GeneralContractor",
+        "@id": "https://gsnconstructionwa.com/#business",
         "name": "GSN Construction LLC",
-        "image": "https://gsnconstructionllc.com/assets/logo-icon.png",
-        "url": "https://gsnconstructionllc.com/",
+        "url": "https://gsnconstructionwa.com/",
+        "logo": "https://gsnconstructionwa.com/assets/logo-icon.png",
+        "image": "https://gsnconstructionwa.com/images/og-gsn-construction.jpg",
         "telephone": "+1-425-269-9024",
         "email": "dkgge@hotmail.com",
-        "areaServed": {
-          "@type": "City",
-          "name": "Seattle, Washington"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Seattle",
-          "addressRegion": "WA",
-          "addressCountry": "US"
-        },
-        "founder": {
-          "@type": "Person",
-          "name": "Gilberto da Silva Neto"
-        },
-        "makesOffer": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior & Exterior Painting" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Landscaping" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Door Installation" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Window Installation" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Flooring" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bathroom Remodeling" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Roofing" } }
-        ]
+        "contactPoint": [
+          { "@type": "ContactPoint", "telephone": "+1-425-269-9024", "contactType": "customer service", "areaServed": "US-WA", "availableLanguage": "English" },
+          { "@type": "ContactPoint", "telephone": "+1-425-766-4127", "contactType": "customer service", "areaServed": "US-WA", "availableLanguage": "English" }
+        ],
+        "address": { "@type": "PostalAddress", "addressLocality": "Seattle", "addressRegion": "WA", "addressCountry": "US" },
+        "areaServed": { "@type": "City", "name": "Seattle", "containedInPlace": { "@type": "State", "name": "Washington" } },
+        "founder": { "@type": "Person", "name": "Gilberto da Silva Neto" },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Construction & home improvement services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Roofing" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bathroom Remodeling" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tile Installation" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Flooring" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Exterior Repairs & Siding" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Window Installation" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Door Installation" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior & Exterior Painting" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Landscaping" } }
+          ]
+        }
       }
     </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="font-family:sans-serif;padding:2rem">GSN Construction LLC — construction &amp; home improvement in Seattle, WA. Call (425) 269-9024 or (425) 766-4127 for a free estimate.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

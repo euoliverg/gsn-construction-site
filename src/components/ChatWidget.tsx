@@ -3,6 +3,7 @@ import { Check, CheckCheck, MessageCircle, Send, X } from "lucide-react";
 import { signInAnonymously } from "firebase/auth";
 import { auth, isFirebaseConfigured } from "../lib/firebase";
 import { useChat } from "../context/ChatContext";
+import { useLocation } from "react-router-dom";
 import {
   getOrCreateConversation,
   markMessagesRead,
@@ -15,7 +16,21 @@ import {
 
 const NAME_KEY = "gsn_chat_visitor_name";
 
+/** Keep the launcher out of the home hero (it already has a CTA and a phone link). */
+function useOverHero() {
+  const { pathname } = useLocation();
+  const [over, setOver] = useState(pathname === "/");
+  useEffect(() => {
+    const on = () => setOver(pathname === "/" && window.scrollY < window.innerHeight * 0.55);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [pathname]);
+  return over;
+}
+
 export default function ChatWidget() {
+  const overHero = useOverHero();
   const { open, setOpen, pending, clearPending } = useChat();
   const [ready, setReady] = useState(false);
   const [name, setName] = useState(() => localStorage.getItem(NAME_KEY) ?? "");
@@ -163,9 +178,10 @@ export default function ChatWidget() {
         type="button"
         onClick={() => setOpen(!open)}
         aria-label={open ? "Close chat" : unreadByVisitor > 0 ? `Open chat — ${unreadByVisitor} new message${unreadByVisitor > 1 ? "s" : ""}` : "Open chat"}
-        className={`fixed bottom-24 left-4 lg:bottom-8 lg:left-8 z-50 flex h-14 items-center justify-center gap-2.5 rounded-full bg-blue-600 text-white shadow-elevated transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 ${
+        className={`fixed bottom-[92px] right-4 lg:bottom-8 lg:left-8 lg:right-auto z-50 flex h-14 items-center justify-center gap-2.5 rounded-full bg-blue-600 text-white shadow-elevated transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 ${
           open ? "w-14" : "px-4 sm:pr-5"
-        } ${attract && !open ? "animate-bounce" : ""}`}
+        } ${attract && !open ? "animate-bounce" : ""} ${overHero && !open ? "pointer-events-none translate-y-4 opacity-0" : ""}`}
+        tabIndex={overHero && !open ? -1 : undefined}
       >
         {!open && unreadByVisitor > 0 && (
           <>

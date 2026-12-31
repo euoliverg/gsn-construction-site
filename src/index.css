@@ -1,21 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Inter Tight Variable", "Inter Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --color-navy-950: #04101f;
-  --color-navy-900: #07182b;
-  --color-navy-800: #0b2038;
-  --color-navy-700: #10304f;
-  --color-navy-600: #163f66;
+  /* Navy / ink — derived from the logo blue (#02357a) */
+  --color-navy-950: #050e1b;
+  --color-navy-900: #0a1828;
+  --color-navy-800: #102338;
+  --color-navy-700: #18304b;
+  --color-navy-600: #233f5f;
 
-  --color-blue-700: #0752ad;
-  --color-blue-600: #0866d9;
-  --color-blue-500: #1688ff;
-  --color-blue-400: #4fa5ff;
-  --color-blue-300: #8ec5ff;
-  --color-blue-100: #e2f0ff;
+  /* Brand blue — the logo colour and its controlled tints */
+  --color-brand-900: #01244f;
+  --color-brand-800: #022c64;
+  --color-brand-700: #02357a;
+  --color-brand-600: #0a4594;
+  --color-brand-500: #1b57ad;
+  --color-brand-400: #5684c9;
+  --color-brand-300: #93b2df;
+  --color-brand-200: #c7d7ee;
+  --color-brand-100: #e7eef8;
+  --color-brand-50: #f3f6fb;
+
+  /* legacy names kept for chat/admin/reviews, remapped to the brand scale */
+  --color-blue-700: #02357a;
+  --color-blue-600: #0a4594;
+  --color-blue-500: #1b57ad;
+  --color-blue-400: #5684c9;
+  --color-blue-300: #93b2df;
+  --color-blue-100: #e7eef8;
+  --color-blue-50: #f3f6fb;
+
+  --color-charcoal: #1f2630;
+  --color-stone-50: #f6f6f4;
+  --color-stone-100: #ecebe7;
+  --color-line: #dfe3e8;
 
   --color-white: #ffffff;
   --color-gray-50: #f4f6f8;
@@ -26,7 +46,9 @@
 
   --shadow-elevated: 0 20px 60px -15px rgba(4, 16, 31, 0.35);
   --shadow-card: 0 8px 30px -12px rgba(7, 24, 43, 0.18);
-  --shadow-glow: 0 0 40px rgba(22, 136, 255, 0.25);
+  --shadow-glow: 0 0 40px rgba(27, 87, 173, 0.25);
+  --shadow-soft: 0 1px 2px rgba(10, 24, 40, 0.06), 0 12px 32px -18px rgba(10, 24, 40, 0.22);
+  --shadow-lift: 0 2px 4px rgba(10, 24, 40, 0.06), 0 28px 60px -28px rgba(10, 24, 40, 0.38);
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-fade-in: fade-in 0.8s ease both;
@@ -104,16 +126,16 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   ::selection {
-    background: var(--color-blue-500);
+    background: var(--color-brand-600);
     color: white;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-blue-500);
+    outline: 2px solid var(--color-brand-500);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -145,6 +167,43 @@
   .text-balance {
     text-wrap: balance;
   }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Page width + gutters used by every section of the redesigned site */
+  .shell {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .shell { padding-inline: 2rem; }
+  }
+  @media (min-width: 1280px) {
+    .shell { padding-inline: 3rem; }
+  }
+
+  /* Small uppercase label that opens a section */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  .tabular { font-variant-numeric: tabular-nums; }
 
   .blueprint-grid {
     background-image:
@@ -200,4 +259,14 @@ nav a {
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
+}
+
+/* Hero photo motion (phones/tablets) */
+@keyframes gsn-kenburns {
+  from { transform: scale(1.12) translate3d(0, 1.5%, 0); }
+  to { transform: scale(1.02) translate3d(0, 0, 0); }
+}
+@keyframes gsn-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
